@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherMind Academy - Game-based Learning App</title>
+    <!-- Google Fonts: Fraunces (serif title) & Quicksand (rounded body) & Fira Code (monospace) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Quicksand:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- PDF.js library for client-side PDF parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+</head>
+<body>
+    <div class="app-layout-wrapper">
+        
+        <!-- TOP NAVIGATION BAR -->
+        <header class="top-navbar">
+            <div class="navbar-left">
+                <div class="logo">
+                    <img src="logo3.jpg" alt="AetherMind Academy Logo" class="logo-image">
+                    <span class="logo-text">AetherMind<span class="logo-highlight"> Academy</span></span>
+                </div>
+            </div>
+
+            <div class="navbar-right">
+                <!-- Mini Character Widget in Navbar -->
+                <div class="navbar-character-widget">
+                    <div class="nav-avatar-container">
+                        <img id="nav-avatar" src="assets/avatar_level1.jpg" alt="Aether Character" class="nav-avatar">
+                    </div>
+                    <div class="nav-char-info">
+                        <div class="nav-level-row">
+                            <span class="level-lbl">LV <strong id="nav-level-val">1</strong></span>
+                            <span class="char-name" id="nav-character-name">Novice Spark</span>
+                        </div>
+                        <div class="nav-xp-bar-container">
+                            <div class="nav-xp-bar" id="nav-xp-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="xp-badge">
+                    <i class="fa-solid fa-circle-nodes"></i>
+                    <span><span id="total-xp-counter">0</span> XP</span>
+                </div>
+
+                <button id="theme-toggle" class="nav-icon-btn" title="Ganti Tema">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- HERO SECTION (Matches referensi2.jpg wavy scallop header) -->
+        <section class="hero-banner">
+            <div class="hero-glow-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">⚡ Ignite Your Spark. Conquer Every Lesson.</h1>
+                <p class="hero-subtitle">Sulap catatan & PDF-mu jadi flashcard interaktif ⨯ kuis menantang — otomatis dengan <strong>kekuatan AI</strong> ✨</p>
+                
+                <div class="hero-search-container">
+                    <div class="search-pill-wrapper">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="global-search" placeholder="Cari catatan, flashcard, atau kuis yang Anda pelajari...">
+                    </div>
+                </div>
+            </div>
+            <!-- Wavy Scallop SVG bottom divider -->
+            <div class="hero-scallop-divider">
+                <svg viewBox="0 0 1440 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 24px; display: block; position: absolute; bottom: 0; left: 0; z-index: 2;">
+                    <path d="M0,24 L1440,24 L1440,12 C1420,12 1420,0 1400,0 C1380,0 1380,12 1360,12 C1340,12 1340,0 1320,0 C1300,0 1300,12 1280,12 C1260,12 1260,0 1240,0 C1220,0 1220,12 1200,12 C1180,12 1180,0 1160,0 C1140,0 1140,12 1120,12 C1100,12 1100,0 1080,0 C1060,0 1060,12 1040,12 C1020,12 1020,0 1000,0 C980,0 980,12 960,12 C940,12 940,0 920,0 C900,0 900,12 880,12 C860,12 860,0 840,0 C820,0 820,12 800,12 C780,12 780,0 760,0 C740,0 740,12 720,12 C700,12 700,0 680,0 C660,0 660,12 640,12 C620,12 620,0 600,0 C580,0 580,12 560,12 C540,12 540,0 520,0 C500,0 500,12 480,12 C460,12 460,0 440,0 C420,0 420,12 400,12 C380,12 380,0 360,0 C340,0 340,12 320,12 C300,12 300,0 280,0 C260,0 260,12 240,12 C220,12 220,0 200,0 C180,0 180,12 160,12 C140,12 140,0 120,0 C100,0 100,12 80,12 C60,12 60,0 40,0 C20,0 20,12 0,12 Z" fill="var(--bg-primary)"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- HORIZONTAL TABS NAVIGATION (Matches referensi.png menu bar) -->
+        <div class="tabs-navigation-bar">
+            <div class="nav-container-centered">
+                <ul class="horizontal-tabs-menu">
+                    <li class="horizontal-tab active" data-tab="dashboard">Dashboard</li>
+                    <li class="horizontal-tab" data-tab="notes">Catatan & PDF</li>
+                    <li class="horizontal-tab" data-tab="flashcards">Flashcards</li>
+                    <li class="horizontal-tab" data-tab="quizzes">Quiz Latihan</li>
+                    <li class="horizontal-tab" data-tab="ai-chat">Tanya AI</li>
+                    <li class="horizontal-tab" data-tab="settings">Pengaturan</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT CONTAINER -->
+        <main class="content-container-centered">
+            <!-- TABS -->
+            <div class="tab-panels">
+                
+                <!-- 1. DASHBOARD PANEL -->
+                <div id="tab-dashboard" class="tab-panel active">
+                    <div class="dashboard-grid">
+                        
+                        <!-- Character Center (Upgrade & Avatar Card) -->
+                        <div class="dashboard-card character-card glass">
+                            <div class="card-glow-bg"></div>
+                            <h3 class="card-title"><i class="fa-solid fa-user-astronaut"></i> Karakter Aether Anda</h3>
+                            <div class="character-display">
+                                <div class="avatar-glow-ring">
+                                    <img id="dashboard-avatar" src="assets/avatar_level1.jpg" alt="AetherMind Sage Avatar" class="dashboard-avatar">
+                                </div>
+                                <div class="character-meta">
+                                    <h2 class="character-title" id="character-rank">Novice Spark</h2>
+                                    <p class="character-subtitle" id="character-desc">Elemen energi murni yang baru bangkit di akademi. Selesaikan tugas untuk berevolusi!</p>
+                                    <div class="level-indicator">
+                                        <span>Level <strong id="char-level-val">1</strong></span>
+                                        <span class="xp-ratio"><span id="char-xp-current">0</span> / <span id="char-xp-next">100</span> XP</span>
+                                    </div>
+                                    <div class="xp-progress-container">
+                                        <div class="xp-progress-bar" id="char-xp-fill" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="xp-logs">
+                                <div class="xp-logs-header">
+                                    <h4>Aktivitas Terkini</h4>
+                                    <div class="log-filter-group">
+                                        <button class="log-filter-btn active" data-filter="all">Semua</button>
+                                        <button class="log-filter-btn" data-filter="catatan">Catatan</button>
+                                        <button class="log-filter-btn" data-filter="flashcard">Flashcard</button>
+                                        <button class="log-filter-btn" data-filter="quiz">Quiz</button>
+                                        <button class="log-filter-btn" data-filter="pomodoro">Timer</button>
+                                    </div>
+                                </div>
+                                <ul id="xp-log-list" class="xp-log-list">
+                                    <li class="empty-log">Belum ada aktivitas belajar hari ini. Yuk mulai!</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Pomodoro Study Timer Card -->
+                        <div class="dashboard-card timer-card glass">
+                            <div class="card-glow-bg"></div>
+                            <h3 class="card-title"><i class="fa-solid fa-hourglass-half"></i> Pomodoro Timer</h3>
+                            
+                            <div class="timer-display-container">
+                                <div class="circular-progress">
+                                    <svg class="progress-ring" width="220" height="220">
+                                        <circle class="progress-ring-circle-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="8" fill="transparent" r="95" cx="110" cy="110"/>
+                                        <circle class="progress-ring-circle" id="timer-progress-ring" stroke="var(--magenta-primary)" stroke-width="8" fill="transparent" r="95" cx="110" cy="110"/>
+                                    </svg>
+                                    <div class="timer-values">
+                                        <span id="timer-clock" class="timer-clock">25:00</span>
+                                        <span id="timer-label" class="timer-status">Waktu Belajar</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timer-controls">
+                                <button id="timer-start" class="btn btn-primary"><i class="fa-solid fa-play"></i> Mulai</button>
+                                <button id="timer-pause" class="btn btn-secondary" disabled><i class="fa-solid fa-pause"></i> Jeda</button>
+                                <button id="timer-reset" class="btn btn-danger"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                            </div>
+
+                            <div class="timer-options">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="test-mode-checkbox">
+                                    <span class="checkmark"></span>
+                                    Modus Uji Coba (Timer Cepat 5 Detik)
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Quick Statistics Card -->
+                        <div class="dashboard-card stats-card glass">
+                            <div class="card-glow-bg"></div>
+                            <h3 class="card-title"><i class="fa-solid fa-chart-simple"></i> Statistik Akademi</h3>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="stats-notes-count">0</span>
+                                        <span class="stat-label">Catatan & PDF</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon"><i class="fa-solid fa-box-archive"></i></div>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="stats-cards-count">0</span>
+                                        <span class="stat-label">Total Flashcards</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="stats-time-count">0m</span>
+                                        <span class="stat-label">Total Menit Belajar</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="stats-pomodoro-count">0</span>
+                                        <span class="stat-label">Sesi Pomodoro</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 2. CATATAN & AI PANEL -->
+                <div id="tab-notes" class="tab-panel">
+                    <div class="notes-layout">
+                        <!-- Left Panel: Note Writer -->
+                        <div class="note-editor-panel glass">
+                            <h3 class="panel-header-title"><i class="fa-solid fa-pen-nib"></i> Input Catatan Belajar</h3>
+                            
+                            <!-- PDF DRAG AND DROP ZONE -->
+                            <div class="pdf-dropzone" id="pdf-dropzone">
+                                <i class="fa-solid fa-file-pdf pdf-zone-icon"></i>
+                                <div class="pdf-zone-text">
+                                    <p>Tarik & Lepas berkas <strong>PDF Catatan</strong> Anda di sini</p>
+                                    <span>atau klik untuk memilih berkas</span>
+                                </div>
+                                <input type="file" id="pdf-file-input" accept=".pdf" style="display: none;">
+                            </div>
+                            
+                            <form id="note-form" class="note-form">
+                                <input type="hidden" id="note-edit-id">
+                                <div class="form-group">
+                                    <label for="note-title">Judul Catatan</label>
+                                    <input type="text" id="note-title" placeholder="Contoh: Bab 1 - Fotosintesis Tumbuhan" required autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="note-content">Isi / Rangkuman Materi</label>
+                                    <textarea id="note-content" placeholder="Tuliskan materi pelajaran secara detail, atau hasil ekstraksi PDF akan muncul di sini secara otomatis..." required></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" id="note-save-btn" class="btn btn-primary btn-block"><i class="fa-solid fa-floppy-disk"></i> Simpan Catatan</button>
+                                    <button type="button" id="note-cancel-btn" class="btn btn-secondary btn-block hidden"><i class="fa-solid fa-xmark"></i> Batal Edit</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Right Panel: Saved Notes List -->
+                        <div class="notes-list-panel glass">
+                            <h3 class="panel-header-title"><i class="fa-solid fa-list-check"></i> Daftar Catatan Belajar</h3>
+                            <div class="notes-list" id="notes-container">
+                                <div class="empty-state">
+                                    <i class="fa-regular fa-clipboard"></i>
+                                    <p>Belum ada catatan. Silakan ketik catatan baru atau unggah PDF catatan di sebelah kiri!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. FLASHCARDS PANEL -->
+                <div id="tab-flashcards" class="tab-panel">
+                    <div class="flashcards-layout">
+                        <!-- Left: Manual Creator -->
+                        <div class="flashcard-creator-panel glass">
+                            <h3 class="panel-header-title"><i class="fa-solid fa-square-plus"></i> Buat Flashcard Manual</h3>
+                            <form id="flashcard-form" class="flashcard-form">
+                                <div class="form-group">
+                                    <label for="flashcard-note-select">Hubungkan ke Catatan (Opsional)</label>
+                                    <select id="flashcard-note-select">
+                                        <option value="">-- Tanpa Catatan (General) --</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="flashcard-front">Sisi Depan (Pertanyaan / Istilah)</label>
+                                    <textarea id="flashcard-front" placeholder="Contoh: Apa fungsi mitokondria?" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="flashcard-back">Sisi Belakang (Jawaban / Penjelasan)</label>
+                                    <textarea id="flashcard-back" placeholder="Contoh: Menghasilkan energi (ATP) bagi sel melalui respirasi seluler." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-plus-circle"></i> Tambah Flashcard</button>
+                            </form>
+                        </div>
+
+                        <!-- Right: Practice Hub -->
+                        <div class="flashcard-practice-panel glass">
+                            <div class="practice-header">
+                                <h3 class="panel-header-title"><i class="fa-solid fa-layer-group"></i> Latihan Flashcards</h3>
+                                <div class="flashcard-filters">
+                                    <label for="practice-note-filter">Filter Topik:</label>
+                                    <select id="practice-note-filter">
+                                        <option value="all">Semua Flashcard</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="flashcard-player" id="flashcard-player-container">
+                                <div class="empty-state">
+                                    <i class="fa-solid fa-rectangle-list"></i>
+                                    <p>Tidak ada flashcards yang cocok. Buat flashcard manual atau ubah catatan menjadi flashcard menggunakan AI!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. QUIZZES PANEL -->
+                <div id="tab-quizzes" class="tab-panel">
+                    <div class="quizzes-layout glass">
+                        <div class="quiz-lobby-header">
+                            <h2 class="section-title"><i class="fa-solid fa-circle-question"></i> Quiz Latihan Pilihan Ganda</h2>
+                            <p class="section-desc">Pilih quiz yang dihasilkan dari catatan Anda untuk menguji pemahaman dan memenangkan XP!</p>
+                        </div>
+                        
+                        <div id="quiz-lobby-view" class="quiz-lobby-view">
+                            <div class="quiz-grid" id="quiz-grid-container">
+                                <div class="empty-state">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                    <p>Belum ada quiz yang tersedia. Silakan buat quiz dari modul <strong>Catatan & PDF</strong> terlebih dahulu!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Active Mode -->
+                        <div id="quiz-active-view" class="quiz-active-view hidden">
+                            <div class="quiz-progress-header">
+                                <button id="quiz-quit-btn" class="btn-text"><i class="fa-solid fa-chevron-left"></i> Keluar Quiz</button>
+                                <div class="quiz-progress-text">Soal <span id="quiz-current-question-num">1</span> dari <span id="quiz-total-question-num">5</span></div>
+                                <div class="quiz-timer-badge"><i class="fa-solid fa-clock"></i> <span id="quiz-timer-val">00</span>s</div>
+                            </div>
+                            <div class="quiz-progress-line">
+                                <div class="quiz-progress-fill" id="quiz-progress-bar" style="width: 20%"></div>
+                            </div>
+                            
+                            <div class="quiz-question-container">
+                                <h2 class="quiz-question" id="quiz-question-text">Apakah nama bagian sel yang menghasilkan energi?</h2>
+                                <div class="quiz-options" id="quiz-options-container">
+                                    <button class="quiz-option">Mitokondria</button>
+                                    <button class="quiz-option">Ribosom</button>
+                                    <button class="quiz-option">Kloroplas</button>
+                                    <button class="quiz-option">Nukleus</button>
+                                </div>
+                            </div>
+                            
+                            <div class="quiz-footer">
+                                <div class="quiz-feedback-banner hidden" id="quiz-feedback-banner">
+                                    <div class="feedback-icon"><i class="fa-solid fa-check"></i></div>
+                                    <div class="feedback-text">
+                                        <h4 id="feedback-title">Hebat! Jawaban Benar</h4>
+                                        <p id="feedback-desc">Mitokondria berfungsi sebagai pembangkit tenaga sel.</p>
+                                    </div>
+                                </div>
+                                <button id="quiz-next-btn" class="btn btn-primary" style="margin-left: auto;" disabled>Selanjutnya <i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Score / Complete View -->
+                        <div id="quiz-result-view" class="quiz-result-view hidden">
+                            <div class="result-trophy">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <h2 class="result-title">Quiz Selesai!</h2>
+                            <p class="result-subtitle" id="quiz-result-feedback">Performa yang bagus! Pemahaman Anda sangat kuat.</p>
+                            
+                            <div class="result-stats">
+                                <div class="result-stat-card">
+                                    <span class="res-val" id="result-score">4/5</span>
+                                    <span class="res-lbl">Skor Akhir</span>
+                                </div>
+                                <div class="result-stat-card">
+                                    <span class="res-val text-magenta" id="result-xp">+40 XP</span>
+                                    <span class="res-lbl">Bonus XP</span>
+                                </div>
+                                <div class="result-stat-card">
+                                    <span class="res-val" id="result-accuracy">80%</span>
+                                    <span class="res-lbl">Akurasi</span>
+                                </div>
+                            </div>
+
+                            <button id="quiz-complete-finish-btn" class="btn btn-primary"><i class="fa-solid fa-house"></i> Kembali ke Lobby</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. AI CHAT PANEL -->
+                <div id="tab-ai-chat" class="tab-panel">
+                    <div class="chat-layout glass">
+                        <!-- Chat Sidebar/Instructions -->
+                        <div class="chat-info-sidebar">
+                            <h3><i class="fa-solid fa-circle-info"></i> Aether AI Tutor</h3>
+                            <p>Tanyakan materi apa pun yang membingungkan, minta penjelasan rumus, atau kuis cepat dari AI pendamping Anda.</p>
+                            
+                            <div class="api-status-indicator" id="chat-api-status">
+                                <span class="status-dot offline"></span>
+                                <span class="status-label">Simulasi Offline (Atur API Key di Settings)</span>
+                            </div>
+
+                            <div class="prompt-templates">
+                                <h4>Topik Cepat:</h4>
+                                <button class="chip-prompt" data-prompt="Jelaskan siklus Krebs secara sederhana.">Jelaskan siklus Krebs</button>
+                                <button class="chip-prompt" data-prompt="Bagaimana cara mudah menghitung gaya coulomb?">Cara hitung Gaya Coulomb</button>
+                                <button class="chip-prompt" data-prompt="Tolong buatkan ringkasan tentang sejarah Proklamasi Kemerdekaan Indonesia.">Sejarah Proklamasi RI</button>
+                                <button class="chip-prompt" data-prompt="Tolong beri saya 3 pertanyaan tebakan logika matematika beserta jawabannya.">Tebakan Logika Matematika</button>
+                            </div>
+                        </div>
+
+                        <!-- Chat Chatbox -->
+                        <div class="chat-window-panel">
+                            <div class="chat-messages" id="chat-messages-container">
+                                <div class="message system">
+                                    <div class="message-content">
+                                        <p>Selamat datang di Aether AI Tutor! Saya siap membantu belajar Anda. Tanyakan konsep pelajaran apa saja di bawah ini.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input-area">
+                                <textarea id="chat-input" placeholder="Tanyakan pertanyaan belajar di sini..." rows="1"></textarea>
+                                <button id="chat-send-btn" class="btn btn-primary btn-round"><i class="fa-solid fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. PENGATURAN PANEL -->
+                <div id="tab-settings" class="tab-panel">
+                    <div class="settings-grid">
+                        
+                        <!-- AI Settings -->
+                        <div class="settings-card glass">
+                            <h3 class="settings-title"><i class="fa-solid fa-key"></i> Konfigurasi Gemini AI</h3>
+                            <p class="settings-desc">AetherMind Academy menggunakan Google Gemini API secara langsung dari browser Anda untuk menghasilkan kuis, flashcards, dan percakapan AI.</p>
+                            
+                            <div class="form-group">
+                                <label for="api-key-input">Gemini API Key</label>
+                                <div class="input-password-wrapper">
+                                    <input type="password" id="api-key-input" placeholder="Masukkan AIzaSy... API Key Anda">
+                                    <button type="button" id="api-key-toggle-btn" class="password-toggle"><i class="fa-solid fa-eye"></i></button>
+                                </div>
+                                <span class="help-text">Dapatkan kunci gratis dari <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.</span>
+                            </div>
+
+                            <button id="save-api-key-btn" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Simpan API Key</button>
+                            
+                            <div class="api-key-info-box" id="api-key-info-status">
+                                <i class="fa-solid fa-triangle-exclamation text-magenta"></i>
+                                <span>Saat ini Anda menggunakan <strong>Simulasi AI Offline</strong>. Fitur pembuatan Flashcard/Quiz AI dan tanya-jawab akan memakai template simulasi bawaan.</span>
+                            </div>
+                        </div>
+
+                        <!-- Game Reset & Maintenance -->
+                        <div class="settings-card glass">
+                            <h3 class="settings-title"><i class="fa-solid fa-toolbox"></i> Pengaturan Data & Progress</h3>
+                            <p class="settings-desc">Kelola penyimpanan data lokal aplikasi, setel ulang karakter, atau lakukan backup ekspor.</p>
+                            
+                            <div class="settings-actions">
+                                <button id="export-data-btn" class="btn btn-secondary"><i class="fa-solid fa-download"></i> Ekspor Data Cadangan</button>
+                                <button id="import-data-btn" class="btn btn-secondary"><i class="fa-solid fa-upload"></i> Impor Data Cadangan</button>
+                                <input type="file" id="import-file-input" style="display: none;" accept=".json">
+                            </div>
+
+                            <div class="danger-zone">
+                                <h4>Zona Bahaya</h4>
+                                <p>Tindakan di bawah ini akan menghapus seluruh data catatan, flashcard, dan perkembangan level karakter Anda secara permanen dari browser ini.</p>
+                                <button id="reset-all-btn" class="btn btn-danger"><i class="fa-solid fa-trash-can"></i> Reset Seluruh Data</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Generation Loading Modal Overlay -->
+    <div id="ai-loading-overlay" class="loading-overlay hidden">
+        <div class="loading-spinner-container">
+            <div class="loader-aurora"></div>
+            <div class="loading-icon-pulse"><i class="fa-solid fa-brain"></i></div>
+            <h3 class="loading-title">Aether AI Sedang Bekerja...</h3>
+            <p class="loading-subtitle" id="ai-loading-text">Menganalisis catatan Anda dan merumuskan materi terbaik.</p>
+        </div>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
